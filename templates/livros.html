@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Book - Biblioteca{% endblock %}
+{% block content %}
+
+<section class="boas-vindas">
+    <h2>Livros que foram cadastrados no sistema.</h2>
+    <p>Consulte, pesquise e organize os livros da biblioteca.</p>
+</section>
+<section class="pesquisa">
+    <form method="GET" action="{{ url_for('main.livros') }}">
+        <input
+            type="text"
+            name="pesquisa"
+            placeholder="Pesquisar livro pelo título"
+            value="{{ procurar }}"
+        >
+        <select name="categoria">
+            <option value="">Todas as categorias</option>
+            {% for categoria in categorias %}
+                <option value="{{ categoria.id }}"
+                    {% if categoria_selecionada|string == categoria.id|string %}selected{% endif %}>
+                    {{ categoria.nome }}
+                </option>
+            {% endfor %}
+        </select>
+        <button type="submit">procurar</button>
+        <a href="{{ url_for('main.livros') }}">Limpar</a>
+    </form>
+</section>
+<section class="lista-livros">
+    <h2>Lista de book</h2>
+    {% if book %}
+        {% for book in book %}
+            <div class="card-livro">
+                <h3>{{ book.titulo }}</h3>
+                <p><strong>Autor:</strong> {{ book.autor }}</p>
+                <p><strong>ISBN:</strong> {{ book.isbn }}</p>
+                <p><strong>Data de publicação:</strong> {{ book.ano_publicacao }}</p>
+                <p><strong>Categoria:</strong> {{ book.categoria.nome }}</p>
+                <div class="acoes">
+                    <a href="{{ url_for('main.editar_livro', id=book.id) }}">Editar</a>
+                    <form method="POST" action="{{ url_for('main.excluir_livro', id=book.id) }}"
+                          onsubmit="return confirm('Deseja realmente excluir este livro?');">
+                        <button type="submit">Excluir</button>
+                    </form>
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>Nenhum livro foi achado</p>
+    {% endif %}
+</section>
+{% endblock %}
+
+
+
+
+

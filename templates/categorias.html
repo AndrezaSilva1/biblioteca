@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Categorias - Biblioteca{% endblock %}
+{% block content %}
+
+<section class="boas-vindas">
+    <h2>Categorias da biblioteca</h2>
+    <p>Cadastra e organize a cartegoria da biblioteca..</p>
+</section>
+<section class="formulario">
+    <h2>Cadastrar uma nova categoria</h2>
+    <form method="POST" action="{{ url_for('main.categorias') }}">
+        <label for="nome">Digite o nome da categoria:</label>
+        <input type="text" id="nome" name="nome" maxlength="50" required>
+        <label for="descricao">Digite a descrição da categoria:</label>
+        <input type="text" id="descricao" name="descricao" maxlength="150">
+        <button type="submit">Cadastrar a categoria</button>
+    </form>
+</section>
+<section class="lista-livros">
+    <h2>Categorias as cadastradas</h2>
+    {% if categorias %}
+        {% for categoria in categorias %}
+            <div class="card-livro">
+                <h3>{{ categoria.nome }}</h3>
+                {% if categoria.descricao %}
+                    <p><strong>Descrição:</strong> {{ categoria.descricao }}</p>
+                {% else %}
+                    <p>Essa categoria não possui a sua descrição.</p>
+                {% endif %}
+                <p><strong>Quantidade de book:</strong> {{ categoria.livros|length }}</p>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>Nenhuma categoria foi cadastrada no sistema atual</p>
+    {% endif %}
+</section>
+{% endblock %}
+
+
+
+

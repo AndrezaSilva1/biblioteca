@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Início da página- Biblioteca{% endblock %}
+{% block content %}
+
+<section class="boas-vindas">
+    <h2>Bem-vindo à nossa Biblioteca!</h2>
+    <p>Organize e observe seus livros em só lugar.</p>
+</section>
+<section class="resumo">
+    <div class="card">
+        <h3>A quantidade total de book</h3>
+        <p>{{ total_book }}</p>
+    </div>
+    <div class="card">
+        <h3>A quantidade total categorias</h3>
+        <p>{{ total_categorias }}</p>
+    </div>
+</section>
+<section class="livros-recentes">
+    <h2>Os livros adicionados no sistema atual.</h2>
+    {% if book_atuais %}
+        <div class="lista-livros">
+            {% for book in book_atuais %}
+                <div class="card-livro">
+                    <h3>{{ book.titulo }}</h3>
+                    <p><strong>Autor:</strong> {{ book.autor }}</p>
+                    <p><strong>Categoria:</strong> {{ book.categoria.nome }}</p>
+                    <p><strong>data:</strong> {{ book.ano_publicacao }}</p>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p>Nenhum tipo de livro ainda foi cadastrado no sistema.</p>
+    {% endif %}
+</section>
+{% endblock %}
+
+
+
+
